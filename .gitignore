@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Private / generated data
+data/uploads/*
+!data/uploads/.gitkeep
+data/sample_papers/*
+!data/sample_papers/.gitkeep
+data/qdrant/
+data/qdrant_server/
+data/index/
+data/neo4j/
+data/results/*
+!data/results/.gitkeep
+!data/results/benchmark_*.csv
+!data/results/benchmark_*.json
+!data/results/*.md
+!data/results/*.png
+
+# Logs / IDE
+*.log
+logs/
+.idea/
+.vscode/
+.DS_Store

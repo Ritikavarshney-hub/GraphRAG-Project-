@@ -1,0 +1,33 @@
+# Infrastructure for GraphMind (Neo4j, Qdrant, Ollama). The Python app runs on the host.
+#   docker compose --env-file .env up -d
+#   docker compose exec ollama ollama pull qwen2.5:3b
+# NOTE: this file was written for Docker users but was NOT executed during development
+# (Docker is not installed on the dev machine); the same services were run natively via
+# scripts/start_services.ps1 with identical ports and versions.
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    ports: ["7474:7474", "7687:7687"]
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?set NEO4J_PASSWORD in .env}
+    volumes: ["neo4j_data:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 || exit 1"]
+      interval: 10s
+      retries: 12
+
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    ports: ["6333:6333"]
+    volumes: ["qdrant_data:/qdrant/storage"]
+
+  ollama:
+    image: ollama/ollama:latest
+    ports: ["11434:11434"]
+    volumes: ["ollama_data:/root/.ollama"]
+    profiles: ["local-llm"]   # only needed without GEMINI_API_KEY:  docker compose --profile local-llm up -d
+
+volumes:
+  neo4j_data:
+  qdrant_data:
+  ollama_data:

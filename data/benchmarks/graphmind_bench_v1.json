@@ -1,0 +1,856 @@
+{
+  "name": "graphmind_bench_v1",
+  "description": "37 questions over 5 arXiv papers (Transformer, BERT, RoBERTa, DPR, RAG). Gold answers and pages were annotated by Claude from the extracted PDF text and spot-checked by text search; NOT human-verified. Page numbers are 1-based physical PDF pages of the exact arXiv versions in scripts/download_sample_papers.py.",
+  "corpus": [
+    "attention_is_all_you_need.pdf",
+    "bert.pdf",
+    "roberta.pdf",
+    "dpr.pdf",
+    "rag.pdf"
+  ],
+  "questions": [
+    {
+      "id": "S01",
+      "category": "single_hop",
+      "question": "How many attention heads does the Transformer use in its multi-head attention?",
+      "expected_answer": "The Transformer employs h = 8 parallel attention heads, each with dk = dv = 64.",
+      "answer_keywords": [
+        "8|eight"
+      ],
+      "relevant_docs": [
+        "attention_is_all_you_need.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "attention_is_all_you_need.pdf",
+          "page": 5
+        }
+      ],
+      "source_snippets": [
+        "In this work we employ h = 8 parallel attention layers, or heads."
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S02",
+      "category": "single_hop",
+      "question": "What BLEU score does the Transformer achieve on the WMT 2014 English-to-German translation task?",
+      "expected_answer": "28.4 BLEU (big model), over 2 BLEU better than previous best results including ensembles.",
+      "answer_keywords": [
+        "28.4"
+      ],
+      "relevant_docs": [
+        "attention_is_all_you_need.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "attention_is_all_you_need.pdf",
+          "page": 1
+        },
+        {
+          "doc_name": "attention_is_all_you_need.pdf",
+          "page": 8
+        }
+      ],
+      "source_snippets": [
+        "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S03",
+      "category": "single_hop",
+      "question": "What BLEU score does the Transformer reach on WMT 2014 English-to-French?",
+      "expected_answer": "41.8 BLEU, a new single-model state of the art, after training for 3.5 days on eight GPUs.",
+      "answer_keywords": [
+        "41.8"
+      ],
+      "relevant_docs": [
+        "attention_is_all_you_need.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "attention_is_all_you_need.pdf",
+          "page": 1
+        }
+      ],
+      "source_snippets": [
+        "new single-model state-of-the-art BLEU score of 41.8"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S04",
+      "category": "single_hop",
+      "question": "Which optimizer and beta values were used to train the Transformer?",
+      "expected_answer": "Adam with beta1 = 0.9, beta2 = 0.98 and epsilon = 1e-9.",
+      "answer_keywords": [
+        "Adam",
+        "0.98"
+      ],
+      "relevant_docs": [
+        "attention_is_all_you_need.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "attention_is_all_you_need.pdf",
+          "page": 7
+        }
+      ],
+      "source_snippets": [
+        "We used the Adam optimizer [20] with β1 = 0.9, β2 = 0.98 and ϵ = 10−9."
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S05",
+      "category": "single_hop",
+      "question": "How many identical layers make up the Transformer encoder stack?",
+      "expected_answer": "N = 6 identical layers.",
+      "answer_keywords": [
+        "6|six"
+      ],
+      "relevant_docs": [
+        "attention_is_all_you_need.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "attention_is_all_you_need.pdf",
+          "page": 3
+        }
+      ],
+      "source_snippets": [
+        "The encoder is composed of a stack of N = 6 identical layers."
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S06",
+      "category": "single_hop",
+      "question": "What percentage of input tokens does BERT select for masking during pre-training?",
+      "expected_answer": "15% of the WordPiece tokens in each sequence are selected at random.",
+      "answer_keywords": [
+        "15%|15 %|15 percent"
+      ],
+      "relevant_docs": [
+        "bert.pdf",
+        "roberta.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "bert.pdf",
+          "page": 4
+        },
+        {
+          "doc_name": "roberta.pdf",
+          "page": 2
+        }
+      ],
+      "source_snippets": [
+        "we mask 15% of all WordPiece tokens in each sequence at random."
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S07",
+      "category": "single_hop",
+      "question": "How many parameters does BERT-large have?",
+      "expected_answer": "About 340M parameters (L=24, H=1024, A=16).",
+      "answer_keywords": [
+        "340M|340 million"
+      ],
+      "relevant_docs": [
+        "bert.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "bert.pdf",
+          "page": 3
+        }
+      ],
+      "source_snippets": [
+        "BERTLARGE (L=24, H=1024, A=16, Total Parameters=340M)"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S08",
+      "category": "single_hop",
+      "question": "Which corpora were used to pre-train BERT?",
+      "expected_answer": "BooksCorpus (800M words) and English Wikipedia (2,500M words).",
+      "answer_keywords": [
+        "BooksCorpus",
+        "Wikipedia"
+      ],
+      "relevant_docs": [
+        "bert.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "bert.pdf",
+          "page": 5
+        }
+      ],
+      "source_snippets": [
+        "we use the BooksCorpus (800M words) (Zhu et al., 2015) and English Wikipedia (2,500M words)."
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S09",
+      "category": "single_hop",
+      "question": "What GLUE score does BERT achieve?",
+      "expected_answer": "BERT pushes the GLUE score to 80.5% (7.7 point absolute improvement).",
+      "answer_keywords": [
+        "80.5"
+      ],
+      "relevant_docs": [
+        "bert.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "bert.pdf",
+          "page": 1
+        }
+      ],
+      "source_snippets": [
+        "pushing the GLUE score to 80.5%"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S10",
+      "category": "single_hop",
+      "question": "How much uncompressed text does RoBERTa consider for pre-training in total?",
+      "expected_answer": "Over 160GB of uncompressed text across five English corpora.",
+      "answer_keywords": [
+        "160GB|160 GB"
+      ],
+      "relevant_docs": [
+        "roberta.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "roberta.pdf",
+          "page": 3
+        }
+      ],
+      "source_snippets": [
+        "totaling over 160GB of uncompressed text"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S11",
+      "category": "single_hop",
+      "question": "What does the name RoBERTa stand for?",
+      "expected_answer": "Robustly optimized BERT approach.",
+      "answer_keywords": [
+        "robustly optimized"
+      ],
+      "relevant_docs": [
+        "roberta.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "roberta.pdf",
+          "page": 1
+        },
+        {
+          "doc_name": "roberta.pdf",
+          "page": 6
+        }
+      ],
+      "source_snippets": [
+        "We call this configuration RoBERTa for Robustly optimized BERT approach."
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S12",
+      "category": "single_hop",
+      "question": "Which library does DPR use to index the dense passage vectors?",
+      "expected_answer": "FAISS, an efficient open-source library for similarity search over dense vectors.",
+      "answer_keywords": [
+        "FAISS"
+      ],
+      "relevant_docs": [
+        "dpr.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "dpr.pdf",
+          "page": 3
+        }
+      ],
+      "source_snippets": [
+        "index them using FAISS (Johnson et al., 2017) offline"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S13",
+      "category": "single_hop",
+      "question": "Which model is used as the generator in RAG?",
+      "expected_answer": "BART-large, a pre-trained seq2seq transformer with 400M parameters.",
+      "answer_keywords": [
+        "BART"
+      ],
+      "relevant_docs": [
+        "rag.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "rag.pdf",
+          "page": 2
+        },
+        {
+          "doc_name": "rag.pdf",
+          "page": 3
+        }
+      ],
+      "source_snippets": [
+        "We use BART-large [32], a pre-trained seq2seq transformer [58] with 400M parameters."
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "S14",
+      "category": "single_hop",
+      "question": "How many passages does the DPR retrieval corpus contain?",
+      "expected_answer": "About 21 million passages.",
+      "answer_keywords": [
+        "21 million|21M|21-million"
+      ],
+      "relevant_docs": [
+        "dpr.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "dpr.pdf",
+          "page": 2
+        }
+      ],
+      "source_snippets": [
+        "21 million passages in our experiments"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "M01",
+      "category": "multi_hop",
+      "question": "RAG's retriever is initialized from a pre-trained model. Which model is that, and what networks does that model use as its encoders?",
+      "expected_answer": "RAG initialises its retriever with the pre-trained DPR bi-encoder; DPR uses two independent BERT-base (uncased) networks as question and passage encoders.",
+      "answer_keywords": [
+        "DPR",
+        "BERT"
+      ],
+      "relevant_docs": [
+        "dpr.pdf",
+        "rag.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "rag.pdf",
+          "page": 3
+        },
+        {
+          "doc_name": "dpr.pdf",
+          "page": 3
+        }
+      ],
+      "source_snippets": [
+        "We use a pre-trained bi-encoder from DPR to initialize our retriever",
+        "we use two independent BERT (Devlin et al., 2019) networks (base, uncased)"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "M02",
+      "category": "multi_hop",
+      "question": "RoBERTa drops one of BERT's two pre-training objectives. Which objective is removed and which one is kept?",
+      "expected_answer": "RoBERTa removes the next sentence prediction (NSP) objective and keeps masked language modeling (MLM).",
+      "answer_keywords": [
+        "next sentence prediction|NSP",
+        "masked language|MLM"
+      ],
+      "relevant_docs": [
+        "bert.pdf",
+        "roberta.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "roberta.pdf",
+          "page": 1
+        },
+        {
+          "doc_name": "roberta.pdf",
+          "page": 2
+        },
+        {
+          "doc_name": "bert.pdf",
+          "page": 2
+        }
+      ],
+      "source_snippets": [
+        "(2) removing the next sentence prediction objective"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "M03",
+      "category": "multi_hop",
+      "question": "BERT's architecture is based on the model of which earlier paper, and how many attention heads does that paper's base model use?",
+      "expected_answer": "BERT is a multi-layer bidirectional Transformer encoder based on Vaswani et al. (2017), 'Attention Is All You Need', whose model uses 8 attention heads.",
+      "answer_keywords": [
+        "Transformer",
+        "8|eight"
+      ],
+      "relevant_docs": [
+        "attention_is_all_you_need.pdf",
+        "bert.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "bert.pdf",
+          "page": 3
+        },
+        {
+          "doc_name": "attention_is_all_you_need.pdf",
+          "page": 5
+        }
+      ],
+      "source_snippets": [
+        "a multi-layer bidirectional Transformer encoder based on the original implementation described in Vaswani et al. (2017)"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "M04",
+      "category": "multi_hop",
+      "question": "What top-20 retrieval accuracy on Natural Questions does the retriever used inside RAG achieve, compared with BM25?",
+      "expected_answer": "RAG uses DPR, which reaches 78.4% top-20 accuracy on Natural Questions versus 59.1% for BM25.",
+      "answer_keywords": [
+        "78.4",
+        "59.1"
+      ],
+      "relevant_docs": [
+        "dpr.pdf",
+        "rag.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "rag.pdf",
+          "page": 2
+        },
+        {
+          "doc_name": "rag.pdf",
+          "page": 3
+        },
+        {
+          "doc_name": "dpr.pdf",
+          "page": 5
+        }
+      ],
+      "source_snippets": [
+        "e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "M05",
+      "category": "multi_hop",
+      "question": "RoBERTa begins by re-implementing which model, and how many parameters does that model's base configuration have?",
+      "expected_answer": "RoBERTa re-implements BERT; BERT-base has about 110M parameters (L=12, H=768, A=12).",
+      "answer_keywords": [
+        "BERT",
+        "110M|110 million"
+      ],
+      "relevant_docs": [
+        "bert.pdf",
+        "roberta.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "roberta.pdf",
+          "page": 4
+        },
+        {
+          "doc_name": "bert.pdf",
+          "page": 3
+        }
+      ],
+      "source_snippets": [
+        "same configuration as BERTBASE (L = 12, H = 768, A = 12, 110M params)"
+      ],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "M06",
+      "category": "multi_hop",
+      "question": "RAG's generator is a seq2seq transformer. What BLEU score did the original Transformer paper report on WMT 2014 English-to-German?",
+      "expected_answer": "The original Transformer ('Attention Is All You Need') reported 28.4 BLEU on WMT 2014 English-to-German.",
+      "answer_keywords": [
+        "28.4"
+      ],
+      "relevant_docs": [
+        "attention_is_all_you_need.pdf",
+        "rag.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "rag.pdf",
+          "page": 3
+        },
+        {
+          "doc_name": "attention_is_all_you_need.pdf",
+          "page": 1
+        },
+        {
+          "doc_name": "attention_is_all_you_need.pdf",
+          "page": 8
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "M07",
+      "category": "multi_hop",
+      "question": "DPR builds its encoders from BERT. On how much text was BERT pre-trained?",
+      "expected_answer": "BERT was pre-trained on BooksCorpus (800M words) and English Wikipedia (2,500M words).",
+      "answer_keywords": [
+        "800M",
+        "2,500M|2500M|2.5B"
+      ],
+      "relevant_docs": [
+        "bert.pdf",
+        "dpr.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "dpr.pdf",
+          "page": 3
+        },
+        {
+          "doc_name": "bert.pdf",
+          "page": 5
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "R01",
+      "category": "relationship",
+      "question": "On which datasets or tasks is RAG evaluated?",
+      "expected_answer": "Open-domain QA (Natural Questions, TriviaQA, WebQuestions, CuratedTrec), MS-MARCO and Jeopardy question generation, and FEVER fact verification.",
+      "answer_keywords": [
+        "Natural Questions",
+        "WebQuestions",
+        "CuratedTrec",
+        "MS-MARCO",
+        "Jeopardy",
+        "FEVER"
+      ],
+      "relevant_docs": [
+        "rag.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "rag.pdf",
+          "page": 2
+        },
+        {
+          "doc_name": "rag.pdf",
+          "page": 4
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "R02",
+      "category": "relationship",
+      "question": "Which model does RoBERTa improve upon, and what changes does it make?",
+      "expected_answer": "It improves BERT by training longer with bigger batches over more data, removing next sentence prediction, training on longer sequences and dynamically changing the masking pattern.",
+      "answer_keywords": [
+        "BERT",
+        "dynamic|dynamically",
+        "next sentence prediction|NSP",
+        "bigger batches|larger batches|more data"
+      ],
+      "relevant_docs": [
+        "roberta.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "roberta.pdf",
+          "page": 1
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "R03",
+      "category": "relationship",
+      "question": "What two kinds of memory does RAG combine, and what implements each?",
+      "expected_answer": "Parametric memory: a pre-trained seq2seq model (BART); non-parametric memory: a dense vector index of Wikipedia accessed with a pre-trained neural retriever (DPR).",
+      "answer_keywords": [
+        "parametric",
+        "non-parametric",
+        "Wikipedia"
+      ],
+      "relevant_docs": [
+        "rag.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "rag.pdf",
+          "page": 1
+        },
+        {
+          "doc_name": "rag.pdf",
+          "page": 2
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "R04",
+      "category": "relationship",
+      "question": "Which sparse retrieval baseline does DPR compare against?",
+      "expected_answer": "BM25 (a Lucene-BM25 system); DPR outperforms it by 9%-19% absolute top-20 accuracy.",
+      "answer_keywords": [
+        "BM25"
+      ],
+      "relevant_docs": [
+        "dpr.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "dpr.pdf",
+          "page": 1
+        },
+        {
+          "doc_name": "dpr.pdf",
+          "page": 5
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "R05",
+      "category": "relationship",
+      "question": "Which pre-training tasks does BERT use?",
+      "expected_answer": "A masked language model (MLM) task and a next sentence prediction (NSP) task.",
+      "answer_keywords": [
+        "masked language|MLM",
+        "next sentence prediction|NSP"
+      ],
+      "relevant_docs": [
+        "bert.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "bert.pdf",
+          "page": 2
+        },
+        {
+          "doc_name": "bert.pdf",
+          "page": 4
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "R06",
+      "category": "relationship",
+      "question": "What training trick does DPR use to obtain negative passages efficiently?",
+      "expected_answer": "In-batch negatives: other questions' positive passages in the same mini-batch serve as negatives.",
+      "answer_keywords": [
+        "in-batch"
+      ],
+      "relevant_docs": [
+        "dpr.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "dpr.pdf",
+          "page": 3
+        },
+        {
+          "doc_name": "dpr.pdf",
+          "page": 4
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "C01",
+      "category": "comparison",
+      "question": "Compare the sizes of BERT-base and BERT-large.",
+      "expected_answer": "BERT-base: 12 layers, hidden 768, 12 heads, 110M parameters; BERT-large: 24 layers, hidden 1024, 16 heads, 340M parameters.",
+      "answer_keywords": [
+        "110M",
+        "340M"
+      ],
+      "relevant_docs": [
+        "bert.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "bert.pdf",
+          "page": 3
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "C02",
+      "category": "comparison",
+      "question": "What is the difference between RAG-Sequence and RAG-Token?",
+      "expected_answer": "RAG-Sequence uses the same retrieved document to generate the whole output sequence; RAG-Token can use a different document for each target token.",
+      "answer_keywords": [
+        "same document|same retrieved document",
+        "different document|each target token|per token|per-token"
+      ],
+      "relevant_docs": [
+        "rag.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "rag.pdf",
+          "page": 3
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "C03",
+      "category": "comparison",
+      "question": "How does dynamic masking compare with static masking in RoBERTa's experiments?",
+      "expected_answer": "Static masking reuses masks (data duplicated 10 times); dynamic masking generates a new mask every time a sequence is fed; dynamic masking is comparable or slightly better and is more efficient.",
+      "answer_keywords": [
+        "dynamic",
+        "static",
+        "comparable|slightly better"
+      ],
+      "relevant_docs": [
+        "roberta.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "roberta.pdf",
+          "page": 4
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "C04",
+      "category": "comparison",
+      "question": "How does DPR's top-5 retrieval accuracy compare with BM25?",
+      "expected_answer": "DPR reaches 65.2% top-5 accuracy versus 42.9% for BM25.",
+      "answer_keywords": [
+        "65.2",
+        "42.9"
+      ],
+      "relevant_docs": [
+        "dpr.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "dpr.pdf",
+          "page": 2
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "C05",
+      "category": "comparison",
+      "question": "Compare the Transformer's BLEU scores on English-to-German and English-to-French WMT 2014.",
+      "expected_answer": "28.4 BLEU on English-to-German and 41.8 BLEU on English-to-French.",
+      "answer_keywords": [
+        "28.4",
+        "41.8"
+      ],
+      "relevant_docs": [
+        "attention_is_all_you_need.pdf"
+      ],
+      "relevant_pages": [
+        {
+          "doc_name": "attention_is_all_you_need.pdf",
+          "page": 1
+        }
+      ],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "U01",
+      "category": "unanswerable",
+      "question": "What accuracy does GPT-4 achieve on the MMLU benchmark according to these papers?",
+      "expected_answer": "Not answerable from the corpus.",
+      "answer_keywords": [],
+      "relevant_docs": [],
+      "relevant_pages": [],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "U02",
+      "category": "unanswerable",
+      "question": "How many parameters does the RAG retriever have when trained on Chinese Wikipedia?",
+      "expected_answer": "Not answerable from the corpus.",
+      "answer_keywords": [],
+      "relevant_docs": [],
+      "relevant_pages": [],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "U03",
+      "category": "unanswerable",
+      "question": "Which paper in the collection proposes the LLaMA model?",
+      "expected_answer": "Not answerable from the corpus.",
+      "answer_keywords": [],
+      "relevant_docs": [],
+      "relevant_pages": [],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "U04",
+      "category": "unanswerable",
+      "question": "What is the carbon footprint, in tons of CO2, of training RoBERTa?",
+      "expected_answer": "Not answerable from the corpus.",
+      "answer_keywords": [],
+      "relevant_docs": [],
+      "relevant_pages": [],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    },
+    {
+      "id": "U05",
+      "category": "unanswerable",
+      "question": "What learning rate does the Transformer paper use for image classification on ImageNet?",
+      "expected_answer": "Not answerable from the corpus.",
+      "answer_keywords": [],
+      "relevant_docs": [],
+      "relevant_pages": [],
+      "source_snippets": [],
+      "annotation": "author-annotated from PDF text (Claude); not human-verified"
+    }
+  ]
+}
